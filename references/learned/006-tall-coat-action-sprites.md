@@ -23,7 +23,7 @@
 - Separate hair / suit / armour by shadow hue (violet / grey-blue / steel) and navy seams.
 - Draw no eyes (user decision, 2026-12-26): the face is plain skin with the long centre lock; face pixels stay identical under the helmet.
 - Head: small and round, 9px wide and 8px tall with a narrow face, facing right like the body.
-- Stance (user pose reference, 2026-12-26): relaxed, feet apart with both legs angled outward, narrow waist, near arm hanging away from the body with a visible gap. Suit and armour share it; F24 only widens the feet.
+- Stance (user pose reference, 2026-12-26): relaxed, ankles 10px apart (narrowed from 14 at the user's request) with both legs angled slightly outward, narrow waist, near arm hanging away from the body with a visible gap. Suit and armour share it; F24 only widens the feet.
 - Cloth lags the body by one frame, then settles.
 
 ## Do NOT copy

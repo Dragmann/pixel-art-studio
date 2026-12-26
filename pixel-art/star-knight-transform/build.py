@@ -313,7 +313,7 @@ def star(s, layer, x, y, r):
 
 # ------------------------------------------------------------------ frames
 STATE0 = dict(boots=0, greaves=0, cuirass=0, arms=0, gaunt=0, helm=0)
-STAND = (33, 47)          # near / far ankle x
+STAND = (35, 45)          # near / far ankle x
 GUARD = (32, 49)
 REST_NEAR, REST_FAR = (30, 68), (48.5, 68)
 
@@ -325,7 +325,7 @@ def state(*on):
 FULL = state(*STATE0)
 
 
-def pose(s, st, feet=STAND, near=REST_NEAR, far=REST_FAR, nb=1, fb=-1, blade=None, hip_y=65):
+def pose(s, st, feet=STAND, near=REST_NEAR, far=REST_FAR, nb=1, fb=-1, blade=None, hip_y=64.5):
     for l in LAYERS:
         s.layer(l)
     leg(s, "far", feet[1], st, hip_y)
