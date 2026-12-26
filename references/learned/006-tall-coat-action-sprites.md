@@ -21,7 +21,8 @@
 - Limbs have fixed bone lengths; change only hand/foot targets.
 - Three steps per material, light from the upper left; far limbs use the two darker steps.
 - Separate hair / suit / armour by shadow hue (violet / grey-blue / steel) and navy seams.
-- Keep the lock between the eyes and both eye positions identical with and without the helmet.
+- Draw no eyes (user decision, 2026-12-26): the face is plain skin with the long centre lock; face pixels stay identical under the helmet.
+- Head faces the same way as the body (right). Suit stance: upright, straight legs, both arms hanging alike; the combat stance belongs to the armoured form only.
 - Cloth lags the body by one frame, then settles.
 
 ## Do NOT copy

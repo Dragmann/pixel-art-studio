@@ -22,7 +22,7 @@ PAL = {
     "A": "#E6EEF7", "a": "#A3B5CF", "b": "#62769B",    # armour
     "C": "#BFF3FF", "c": "#62C8FF", "B": "#2878E0",    # starlight / sword
 }
-LAYERS = ["fx_back", "far_leg", "near_leg", "far_arm", "body", "head",
+LAYERS = ["fx_back", "far_leg", "near_leg", "far_arm", "body", "far_arm_front", "head",
           "sword", "near_arm", "guard", "fx_front"]
 
 
@@ -95,12 +95,12 @@ def tone(lit, mid, dark, a=-.15, b=.5):
 
 # ------------------------------------------------------------------ legs
 THIGH, SHIN = 10.35, 10.35
-HIP = {"near": (37.5, 65), "far": (43.5, 65)}
+HIP = {"near": 37.5, "far": 43.5}
 
 
-def leg(s, side, foot, st):
+def leg(s, side, foot, st, hip_y=65):
     near = side == "near"
-    hip = HIP[side]
+    hip = (HIP[side], hip_y)
     ankle = (foot, 85)
     knee = joint(hip, ankle, THIGH, SHIN, -1)
     suit = tone("W", "w", "v") if near else tone("w", "w", "v", -.2, .2)
@@ -199,33 +199,33 @@ def body(s, st):
 
 
 # ------------------------------------------------------------------ head
-HAIR = [  # x0 = 34, y0 = 41 (authored outline: head is only 8px tall)
+HAIR = [  # x0 = 34, y0 = 41; faces right, no eyes drawn
     "....KKKKKK...",
-    "..KKHHHHHhKK.",
-    ".KHHHHHHHHhhK",
-    ".KHhHHHHhHHhK",
-    "KHHhHhHHjHhjK",
-    "KHhHjSHSShHjK",
-    ".KHhKSHKSjhK.",
-    "KHhjbShbSKK..",
-    "KhKjSSSSsK...",
-    ".K.KKsssK....",
+    "..KKHHHHHHK..",
+    ".KHHHHHHHHHK.",
+    ".KHHHhHHHHhHK",
+    "KHHhHHHhHHHhK",
+    "KHhHhHhHHhHjK",
+    ".KHhjsSSHSSSK",
+    "KHhjKsSShSSSK",
+    "KhKjKsSSSSSK.",
+    ".K..KKsssKK..",
 ]
-HELM = [  # same face pixels as HAIR: eyes x=38/41, lock x=40
+HELM = [  # same face pixels as HAIR
     "....KKKKKK...",
-    "..KKAAAGAAKK.",
-    ".KAAAAGCGAaaK",
-    ".KAAAAaGaAabK",
-    "KGAAGGGGGGGbK",
-    "KAGAGHHSHhGbK",
-    "KAAGKSHKSjGK.",
-    ".KaGbShbSbGK.",
-    ".KKabSSSSbK..",
-    "...KKKKKKK...",
+    "..KKAAAAGAK..",
+    ".KAAAAAGCGaK.",
+    ".KAAAAAaGaabK",
+    "KGAAAGGGGGGGK",
+    "KAGAGHhHHhHjK",
+    ".KAaGsSSHSSSK",
+    ".KaabGSShSSSK",
+    "..KKabGSSSSK.",
+    "...KKKKKKKK..",
 ]
 
 
-def head(s, st, eyes="open", dy=0):
+def head(s, st, dy=0):
     p = Part().stamp(34, 41 + dy, HELM if st["helm"] else HAIR)
     put(s, "head", p, line=None)
 
@@ -240,12 +240,13 @@ GFIST = {"near": [".AA.", "AAab", "Aaab", ".bb."], "far": [".aa.", "aaab", "aabb
 GRIP = ["AAAa", "Abbb", "AAaa", "abbb"]        # fingers wrapped round the hilt
 
 
-def arm(s, side, hand, st, bend, grip=False):
+def arm(s, side, hand, st, bend, grip=False, front=False, out=0):
     near = side == "near"
-    sh = SHOULDER[side]
+    sh = (SHOULDER[side][0] + (-out if near else out), SHOULDER[side][1])
     el = joint(sh, hand, UPPER, FORE, bend)
     cloth = tone("W", "w", "v") if near else tone("w", "w", "v", -.2, .2)
     steel = tone("A", "a", "b", -.1, .5) if near else tone("a", "a", "b", -.2, .2)
+    layer = side + ("_arm_front" if front else "_arm")
     p = Part()
     if st["arms"]:
         p.seg(sh, el, 2.3, 2.0, lambda d, e: steel(e))
@@ -258,7 +259,7 @@ def arm(s, side, hand, st, bend, grip=False):
               lambda d, e: "N" if FORE - 2.9 < d < FORE - 1.7 else cloth(e))
     despike(p)
     p.stamp(round(hand[0]) - 1, round(hand[1]) - 1, GRIP if grip else (GFIST if st["gaunt"] else FIST)[side])
-    put(s, side + "_arm", p)
+    put(s, layer, p)
     if st["arms"]:                       # pauldron over the shoulder
         q = Part().stamp(sh[0] - (4 if near else 3), sh[1] - 3, [
             "..AAAA.",
@@ -274,7 +275,7 @@ def arm(s, side, hand, st, bend, grip=False):
             "ggggggg",
             ".aabbb.",
         ])
-        put(s, side + "_arm", q)
+        put(s, layer, q)
 
 
 # ------------------------------------------------------------------ sword
@@ -318,6 +319,8 @@ def star(s, layer, x, y, r):
 STATE0 = dict(boots=0, greaves=0, cuirass=0, arms=0, gaunt=0, helm=0)
 STAND = (35, 45)          # near / far ankle x
 GUARD = (32, 48)
+UPRIGHT = (37, 44)         # suit: straight legs, heels under the hips
+HANG_NEAR, HANG_FAR = (34.6, 69.58), (47.4, 69.58)
 REST_NEAR, REST_FAR = (33, 69), (47.5, 68.5)
 
 
@@ -328,21 +331,26 @@ def state(*on):
 FULL = state(*STATE0)
 
 
-def pose(s, st, feet=STAND, near=REST_NEAR, far=REST_FAR, nb=1, fb=-1, blade=None):
+def pose(s, st, feet=STAND, near=REST_NEAR, far=REST_FAR, nb=1, fb=-1, blade=None, hip_y=65, far_front=False):
     for l in LAYERS:
         s.layer(l)
-    leg(s, "far", feet[1], st)
-    leg(s, "near", feet[0], st)
-    arm(s, "far", far, st, fb)
+    leg(s, "far", feet[1], st, hip_y)
+    leg(s, "near", feet[0], st, hip_y)
+    arm(s, "far", far, st, fb, front=far_front, out=int(far_front))
     body(s, st)
     head(s, st)
     if blade is not None:
         sword(s, (round(near[0]), round(near[1])), blade)
-    arm(s, "near", near, st, nb, grip=blade is not None)
+    arm(s, "near", near, st, nb, grip=blade is not None, out=int(far_front))
+
+
+def upright(s, st, **kw):
+    """Untransformed stance: legs straight, both arms hanging alike."""
+    pose(s, st, **{**dict(feet=UPRIGHT, near=HANG_NEAR, far=HANG_FAR, hip_y=64.4, far_front=True), **kw})
 
 
 def f01(s):
-    pose(s, state())
+    upright(s, state())
 
 
 def f12(s):
