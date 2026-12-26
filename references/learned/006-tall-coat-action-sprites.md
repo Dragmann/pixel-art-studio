@@ -17,13 +17,13 @@
 - In the arm-thrust row, the coat hem swings opposite to the arm and settles over the next frames while the feet stay planted.
 
 ## Rules to apply
-- 48px figure: head 8px (y41-48), torso to y67, legs to y88; feet row and body centre never move.
+- 48px figure: head 8px (y41-48), torso and jacket hem to y63, legs to y88 (legs lengthened 2px at the user's request, height unchanged); feet row and body centre never move.
 - Limbs have fixed bone lengths; change only hand/foot targets.
 - Three steps per material, light from the upper left; far limbs use the two darker steps.
 - Separate hair / suit / armour by shadow hue (violet / grey-blue / steel) and navy seams.
 - Draw no eyes (user decision, 2026-12-26): the face is plain skin with the long centre lock; face pixels stay identical under the helmet.
 - Head: small and round, 9px wide and 8px tall with a narrow face, facing right like the body.
-- Stance (user pose reference, 2026-12-26): relaxed, ankles 10px apart (narrowed from 14 at the user's request) with both legs angled slightly outward, narrow waist, near arm hanging away from the body with a visible gap. Suit and armour share it; F24 only widens the feet.
+- Stance (user pose reference, 2026-12-26): relaxed, ankles 10px apart (narrowed from 14 at the user's request) with both legs angled slightly outward, narrow waist, near (right) arm hanging away from the body with a visible gap, left arm held behind the back in the suit base pose. Suit and armour share it; F24 only widens the feet.
 - Cloth lags the body by one frame, then settles.
 
 ## Do NOT copy

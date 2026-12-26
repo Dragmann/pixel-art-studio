@@ -94,11 +94,11 @@ def tone(lit, mid, dark, a=-.15, b=.5):
 
 
 # ------------------------------------------------------------------ legs
-THIGH, SHIN = 10.35, 10.35
+THIGH, SHIN = 11.35, 11.35
 HIP = {"near": 38, "far": 43}
 
 
-def leg(s, side, foot, st, hip_y=65):
+def leg(s, side, foot, st, hip_y=62.5):
     near = side == "near"
     hip = (HIP[side], hip_y)
     ankle = (foot, 85)
@@ -137,8 +137,8 @@ def leg(s, side, foot, st, hip_y=65):
             ".bbbbbbbb"])
     else:
         p.stamp(fx - 3, 84, [
-            "..vvvv...",
-            "..NNNN...",
+            "..vvvv..." if near else "..vvvvv..",
+            "..NNNN..." if near else "..NNNNN..",
             "..NbNNN..",
             "..NNNNNN."])
     put(s, side + "_leg", p)
@@ -158,11 +158,9 @@ SUIT = [  # x0 = 35, y0 = 49
     "..WWWNKNwwv.",
     "..WWWwNwwwv.",
     "..wWWWGwwv..",
-    "..WWWWNwwv..",
     ".WWWWwNwwwv.",
-    ".WWWWwNwwwv.",
-    "WWWWww.vwwwv",
-    "NNNNNN.NNNNN",
+    "WWWWwwKvwwwv",
+    "NNNNNNKNNNNN",
 ]
 CUIRASS = [  # x0 = 34, y0 = 49
     "......sss.....",
@@ -172,7 +170,6 @@ CUIRASS = [  # x0 = 34, y0 = 49
     ".AAAAAccWccab.",
     ".AAAAAAAcaaab.",
     ".AAAAAAAcaaab.",
-    ".AAAAAAaaaabb.",
     ".aAAAAAAaaaab.",
     ".gaAAAAAaaabg.",
     "..GgaAAAaagG..",
@@ -182,8 +179,7 @@ CUIRASS = [  # x0 = 34, y0 = 49
     "..GGGGGGGGGG..",
     "..AAAaGAaGab..",
     ".AAAAaGAaGaab.",
-    ".AAAAaGAaGaab.",
-    ".GGGGg.G.gGGg.",
+    ".GGGGgKGKgGGg.",
 ]
 
 
@@ -315,6 +311,7 @@ def star(s, layer, x, y, r):
 STATE0 = dict(boots=0, greaves=0, cuirass=0, arms=0, gaunt=0, helm=0)
 STAND = (35, 45)          # near / far ankle x
 GUARD = (32, 49)
+BACK_FAR = (41, 61.5)     # left hand held behind the back (hidden by the torso)
 REST_NEAR, REST_FAR = (30, 68), (48.5, 68)
 
 
@@ -325,7 +322,7 @@ def state(*on):
 FULL = state(*STATE0)
 
 
-def pose(s, st, feet=STAND, near=REST_NEAR, far=REST_FAR, nb=1, fb=-1, blade=None, hip_y=64.5):
+def pose(s, st, feet=STAND, near=REST_NEAR, far=REST_FAR, nb=1, fb=-1, blade=None, hip_y=62.5):
     for l in LAYERS:
         s.layer(l)
     leg(s, "far", feet[1], st, hip_y)
@@ -339,7 +336,7 @@ def pose(s, st, feet=STAND, near=REST_NEAR, far=REST_FAR, nb=1, fb=-1, blade=Non
 
 
 def f01(s):
-    pose(s, state())
+    pose(s, state(), far=BACK_FAR)
 
 
 def f12(s):
@@ -355,7 +352,7 @@ def f20(s):
 
 
 def f24(s):
-    pose(s, FULL, feet=GUARD, near=(49, 63), nb=1, far=(48.5, 68.5), fb=-1, blade=45, hip_y=65.5)
+    pose(s, FULL, feet=GUARD, near=(49, 63), nb=1, far=(48.5, 68.5), fb=-1, blade=45, hip_y=63)
 
 
 KEYS = {1: (f01, 200), 12: (f12, 100), 20: (f20, 120), 24: (f24, 400)}
