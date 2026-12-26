@@ -24,6 +24,7 @@
 - Draw no eyes (user decision, 2026-12-26): the face is plain skin with the long centre lock; face pixels stay identical under the helmet.
 - Head: small and round, 9px wide and 8px tall with a narrow face, facing right like the body.
 - Stance (user pose reference, 2026-12-26): relaxed, ankles 10px apart (narrowed from 14 at the user's request) with both legs angled slightly outward, narrow waist, near (right) arm hanging away from the body with a visible gap, left arm held behind the back in the suit base pose. Suit and armour share it; F24 only widens the feet.
+- Cape (user request): navy with a gold hem, own layer behind the legs, forms in the F17 burst; only hem trail and lift change per frame.
 - Cloth lags the body by one frame, then settles.
 
 ## Do NOT copy
